@@ -42,6 +42,10 @@ simd = ["dep:memchr"]
 # `quote` and `proc-macro2` at compile time only). The traits it implements
 # (`FromHtml`, `Dom::extract`, …) come with `query` and need no extra crates.
 derive = ["query", "dep:domq-derive"]
+# Agent/MCP mode: extra selectors, JSON structs and utilities for MCP servers.
+# Enables `domq::agent::extract_links`, `domq::agent::to_summary` and more.
+# This is the value-add in version 2.0 (+19€ upgrade).
+agent = ["query", "entities-full"]
 
 [[example]]
 name = "to_markdown"

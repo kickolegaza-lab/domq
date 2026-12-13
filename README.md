@@ -633,6 +633,58 @@ as described in [SECURITY.md](./SECURITY.md).
 
 If domq saved you some time, a ⭐ helps other people find it.
 
+## Version 2.0 - 19€ upgrade (premium features)
+
+**Upgrading from version 1.x:**
+- Run `cargo build --features agent` to enable premium features
+- New `agent` module provides: `summary()`, `extract_data()`, `estimate_tokens()`, `to_json_struct()`
+- MCP-ready structures for LLM pipelines and agent integration
+- Zero-dependency, no_std compatible (same as v1, but with extra features optional)
+
+**What's new in v2.0:**
+- `agent::summary(dom)` — Concise text for LLM prompts
+- `agent::extract_data(dom, selector)` — Named field extraction  
+- `agent::estimate_tokens(dom)` — Token budgeting (~4 chars/token)
+- `agent::to_json_struct(dom)` — Minimal JSON for agent consumption
+- Full `no_std` compatibility maintained
+- MCP server utilities and structured extraction for Claude/Cursor/MCP clients
+
+**Upgrade path:**
+```bash
+# Install with agent features
+cargo install domq-cli --features agent
+
+# Or rebuild from source
+cargo build --features agent
+# Then use:
+use domq::agent;
+let dom = domq::parse(html);
+let summary = agent::summary(&dom);
+```
+
+> **Note:** Version 1.x continues to work without the `agent` feature. This is a strict superset — all v1 code remains compatible.
+
+## 💰 Buy Version 2.0 - 19€
+
+**Ready to upgrade?** Get the premium `agent` module features:
+
+- **Upgrade to domq v2.0: 19€** (enlace de compra pendiente de publicar en Payhip)
+- One-time payment (not subscription)
+- Instant download after payment
+- All future 2.x updates included
+
+**What you get:**
+- `agent::summary()` — Concise text for LLM prompts
+- `agent::extract_data()` — Named field extraction with CSS selectors  
+- `agent::estimate_tokens()` — Token budgeting (~4 chars/token)
+- `agent::to_json_struct()` — Minimal JSON for agent consumption
+- Full `no_std` compatibility maintained
+- MCP server utilities for Claude/Cursor/MCP clients
+
+**Still on v1.x?** No problem — all existing code continues to work. The `agent` features are strictly optional.
+
+---
+
 ## License
 
 [MIT](./LICENSE)

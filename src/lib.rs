@@ -517,3 +517,61 @@ pub fn tokenize(html: &str) -> Tokenizer<'_> {
 pub fn events(html: &str) -> Events<'_> {
     Events::new(html)
 }
+
+/// Utilidades para agentes/MCP (version 2.0, feature `agent`).
+#[cfg(feature = "agent")]
+pub mod agent {
+    use alloc::string::{String, ToString};
+    use alloc::vec::Vec;
+
+    use crate::Dom;
+
+    /// Resumen conciso para prompts LLM: texto legible, sin lineas vacias.
+    pub fn summary(dom: &Dom) -> String {
+        dom.to_text()
+            .lines()
+            .map(|l| l.trim())
+            .filter(|l| !l.is_empty())
+            .collect::<Vec<_>>()
+            .join("\n")
+    }
+
+    /// Datos extraidos de un selector CSS.
+    #[derive(Clone, Debug, Default)]
+    pub struct AgentData {
+        /// Texto del primer elemento que coincide con el selector.
+        pub name: Option<String>,
+    }
+
+    /// Extrae el texto del primer elemento que coincide con `selector`.
+    pub fn extract_data(dom: &Dom, selector: &str) -> AgentData {
+        AgentData {
+            name: dom.select_first(selector).map(|n| n.to_text()),
+        }
+    }
+
+    /// Estimacion de tokens: heuristica de 4 caracteres por token.
+    pub fn estimate_tokens(dom: &Dom) -> usize {
+        dom.to_text().len() / 4
+    }
+
+    /// JSON minimo (como texto) con el resumen y la estimacion de tokens.
+    pub fn to_json_struct(dom: &Dom) -> String {
+        let text = summary(dom);
+        let mut out = String::from("{\"text\":\"");
+        for ch in text.chars() {
+            match ch {
+                '"' => out.push_str("\\\""),
+                '\\' => out.push_str("\\\\"),
+                '\n' => out.push_str("\\n"),
+                '\r' => out.push_str("\\r"),
+                '\t' => out.push_str("\\t"),
+                _ => out.push(ch),
+            }
+        }
+        out.push_str("\",\"token_estimate\":");
+        out.push_str(&estimate_tokens(dom).to_string());
+        out.push('}');
+        out
+    }
+}
